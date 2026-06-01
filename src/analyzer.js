@@ -11,8 +11,9 @@ if (!process.argv[2]) {
 let skippedCount=0;
 let validLogs = []
 
+let data;
 try {
-    const data=fs.readFileSync(filePath, "utf8");
+    data=fs.readFileSync(filePath, "utf8");
 } catch (error) {
     console.log("File not found.");
 }
@@ -28,7 +29,7 @@ data.split("\n").forEach((line)=>{
  }
 });
 
-console.log(validLogs);
+//console.log(validLogs);
 console.log("Skipped count " + skippedCount);
 
 
@@ -62,6 +63,7 @@ validLogs.forEach((log)=>{
 
 const storedIP= Object.entries(failedIpMap).map(([ip, failCount])=>({ip, failCount})).sort((a,b)=> b.failCount-a.failCount);
 
+console.log("Top Failed IPs:")
 storedIP.slice(0,5).forEach((item)=>{
     console.log(`${item.ip} -> ${item.failCount}`)
 });
@@ -91,4 +93,4 @@ storedStats.forEach((item) => {
     );
 });
 
-console.log(process.argv);
+//console.log(process.argv);

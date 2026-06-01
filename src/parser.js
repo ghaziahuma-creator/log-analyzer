@@ -3,6 +3,7 @@ function parseLine(line){
     if(parts.length !== 6){
         return null;
     }
+
     const timestamp= cleanTimestamp(parts[0]);
     if (timestamp=== null){
         return null
